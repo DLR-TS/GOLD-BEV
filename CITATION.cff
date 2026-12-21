@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use GOLD-BEV, please cite the paper below."
+type: dataset
+title: "GOLD-BEV: GrOund and aeriaL Data for Dense Semantic BEV Mapping of Dynamic Scenes"
+authors:
+  - family-names: Niemeijer
+    given-names: Joshua
+  - family-names: Ben Zekri
+    given-names: Alaa Eddine
+  - family-names: Bahmanyar
+    given-names: Reza
+  - family-names: Schmälzle
+    given-names: Philipp M.
+  - family-names: Chaabouni-Chouayakh
+    given-names: Houda
+  - family-names: Kurz
+    given-names: Franz
+url: "https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/gold-bev-ground-and-aerial-data-for-dense-semantic-bev-mapping-of-dynamic-scenes"
+repository-code: "https://github.com/DLR-TS/GOLD-BEV"
+license: CC-BY-NC-4.0
+preferred-citation:
+  type: article
+  title: "GOLD-BEV: GrOund and aeriaL Data for Dense Semantic BEV Mapping of Dynamic Scenes"
+  authors:
+    - family-names: Niemeijer
+      given-names: Joshua
+    - family-names: Ben Zekri
+      given-names: Alaa Eddine
+    - family-names: Bahmanyar
+      given-names: Reza
+    - family-names: Schmälzle
+      given-names: Philipp M.
+    - family-names: Chaabouni-Chouayakh
+      given-names: Houda
+    - family-names: Kurz
+      given-names: Franz
+  journal: "arXiv preprint arXiv:2604.19411"
+  year: 2026
+  doi: "10.48550/arXiv.2604.19411"
+  url: "https://arxiv.org/abs/2604.19411"
