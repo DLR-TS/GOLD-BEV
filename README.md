@@ -10,6 +10,7 @@
   <a href="https://arxiv.org/abs/2604.19411"><strong>Preprint</strong></a> &nbsp;·&nbsp;
   <a href="https://youtu.be/nKUzvoubZ-M"><strong>4-minute&nbsp;talk</strong></a> &nbsp;·&nbsp;
   <a href="assets/GOLD-BEV_WACV2027_Poster.pdf"><strong>Poster&nbsp;(PDF)</strong></a> &nbsp;·&nbsp;
+  <a href="#model-weights"><strong>Model&nbsp;availability</strong></a> &nbsp;·&nbsp;
   <a href="#citation"><strong>Cite</strong></a>
 </p>
 
@@ -86,6 +87,12 @@ The five classes are **road**, **sidewalk**, **building**, **vehicle** and **vul
 
 </details>
 
+## Model weights
+
+The [dataset and annotations](#get-the-data) are available. **Trained checkpoints are not yet public.** DLR’s internal export control review is underway. We can’t yet confirm which checkpoints we can share or when.
+
+Follow [issue #1](https://github.com/DLR-TS/GOLD-BEV/issues/1) for updates on weights, configurations and inference code.
+
 ## WACV 2027 benchmark
 
 We split the route geographically so the test set covers different roads. The [DLR catalog](https://www.dlr.de/en/eoc/about-us/remote-sensing-technology-institute/photogrammetry-and-image-analysis/public-datasets/gold-bev-ground-and-aerial-data-for-dense-semantic-bev-mapping-of-dynamic-scenes) lists **8,199 samples**. The WACV benchmark uses **8,134** after synchronization and quality filtering.
@@ -109,7 +116,19 @@ The full 893-frame test set has pseudo-labels for measuring agreement with the l
 
 ### Why timing matters
 
-A car can cross an intersection in the time between two photographs. In a separate experiment, we trained two SegFormer models on the same subset without VRU supervision. We changed only when the aerial targets were captured. With a median offset of **about 9 seconds**, **vehicle IoU fell from 48.9% to 12.5%** on 100 manually labeled maps. Static classes changed much less, from 63.7% to 60.3% mean IoU.
+The road stays in place while vehicles move. To measure how label timing affects segmentation, we trained SegFormer twice on the **same 6,243 camera–LiDAR pairs** from GOLD-BEV.
+
+- **Synchronized labels.** We used the helicopter image captured at the time of each onboard observation.
+- **Time-shifted labels.** We cropped the same location at the same heading from a different helicopter image. The median time offset was **about 9 seconds**.
+
+We evaluated both models on the **same 100 manually labeled, synchronized BEV maps**. The drop in vehicle IoU was much larger than the change in static mIoU.
+
+| Metric | Synchronized labels | Time-shifted labels | Drop |
+| :--- | ---: | ---: | ---: |
+| **Vehicle IoU** | **48.9%** | **12.5%** | **36.4 percentage points** |
+| Static mIoU | 63.7% | 60.3% | 3.4 percentage points |
+
+This experiment used a smaller training subset than the [main benchmark](#wacv-2027-benchmark) and omitted VRU supervision.
 
 ## Citation
 
